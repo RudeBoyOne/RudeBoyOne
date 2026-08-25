@@ -7,9 +7,9 @@ public class AboutMe {
   String[] courses = [
         "UNIVESP - Engenharia da Computação",
         "FATEC - Desenvolvimento de Software Multiplataforma",
-        "CTD - Certified Tech Developer - Digital House", 
-        "ONE - Oracle Next Education - Oracle e Alura", 
-        "ESR - Especialista Spring Rest - AlgaWorks"
+        "CTD - Certified Tech Developer - Digital House",
+         "ESR - Especialista Spring Rest - AlgaWorks"
+        "ONE - Oracle Next Education - Oracle e Alura"
   ];
   Certifications[] badges = [
         LPI.LinuxEssentials,
