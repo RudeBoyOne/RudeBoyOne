@@ -1,8 +1,27 @@
-type IconProps = {
-  name: string
-  className?: string
-}
+import { cn } from '@/lib/utils';
 
-export function Icon({ name, className = "" }: IconProps) {
-  return <i className={`bi bi-${name} ${className}`} aria-hidden="true"></i>
+type IconSize = 'sm' | 'md' | 'lg' | 'xl';
+
+type IconProps = {
+  name: string;
+  className?: string;
+  size?: IconSize;
+  ariaLabel?: string;
+};
+
+const sizeClasses: Record<IconSize, string> = {
+  sm: 'text-sm',
+  md: 'text-base',
+  lg: 'text-lg',
+  xl: 'text-xl',
+};
+
+export function Icon({ name, className = '', size = 'md', ariaLabel }: IconProps) {
+  return (
+    <i
+      className={cn(`bi bi-${name}`, sizeClasses[size], className)}
+      aria-hidden={!ariaLabel}
+      aria-label={ariaLabel}
+    />
+  );
 }
