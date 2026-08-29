@@ -12,7 +12,7 @@ jobs:
 
     steps:
       - name: 🚚 Get latest code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: 🔐 Set up SSH
         uses: webfactory/ssh-agent@v0.5.3
@@ -20,23 +20,19 @@ jobs:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
       - name: 🔧 Install Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      - name: 📦 Install Angular CLI
-        run: |
-          npm install -g @angular/cli
-
       - name: 📦 Install dependencies
+        working-directory: portfolio
         run: |
-          cd my-portifolio
           npm ci
 
       - name: 🛠 Build application
+        working-directory: portfolio
         run: |
-          cd my-portifolio
-          ng build --output-path ../docs/
+          npm run build
 
       - name: 📂 Sync files
         run: |
@@ -44,7 +40,7 @@ jobs:
             --exclude '.htaccess' \
             --exclude ${{ secrets.SUB_DOMAIN_PATH }} \
             -e "ssh -o StrictHostKeyChecking=no -p ${{ secrets.SSH_PORT }}" \
-            ./docs/ ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_NAME }}:${{ secrets.DEPLOY_PATH }}
+            ./portfolio/dist/ ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_NAME }}:${{ secrets.DEPLOY_PATH }}
 
       - name: 🍏 Job status
         run: echo "⛳️ This job's status is ${{ job.status }}."
