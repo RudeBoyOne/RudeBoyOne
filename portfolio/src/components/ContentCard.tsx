@@ -59,6 +59,8 @@ export function ContentCard({
             <img
               src={image}
               alt={imageAlt || title}
+              loading="lazy"
+              decoding="async"
               onError={() => setImageFailed(true)}
               className={cn('w-full h-full object-cover', imageClassName)}
             />
@@ -86,7 +88,12 @@ export function ContentCard({
 
   if (href) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className="block w-full">
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block w-full rounded-default focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+      >
         {card}
       </a>
     );

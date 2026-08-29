@@ -60,7 +60,7 @@ export function StickyProfile({
             target={item.external ? '_blank' : undefined}
             rel={item.external ? 'noopener noreferrer' : undefined}
             aria-label={item.label}
-            className="text-black hover:scale-110 transition-transform duration-200"
+            className="text-black hover:scale-110 transition-transform duration-200 p-2.5 rounded-medium focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
           >
             <Icon name={item.icon} size="icon" />
           </a>

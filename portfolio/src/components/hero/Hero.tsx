@@ -27,11 +27,11 @@ export function Hero() {
       <div className="flex flex-col md:flex-row items-center md:items-start gap-5 md:gap-[25px]">
         <CertificationBadge
           name="AWS"
-          certification="AWS - Cloud Pratictioner"
+          certification="AWS - Cloud Practitioner"
           bgClassName="bg-orange"
-          textClassName="text-white"
+          textClassName="text-black"
           certificationClassName="text-[22px]"
-          logo={<Icon name="amazon" size="logo" className="text-white" />}
+          logo={<Icon name="amazon" size="logo" className="text-black" />}
         />
         <CertificationBadge
           name="Linux"

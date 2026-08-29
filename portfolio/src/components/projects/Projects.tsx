@@ -1,7 +1,7 @@
 import { ProjectCard } from './ProjectCard';
 import { Section } from '@/components/Section';
 import { SectionHeading } from '@/components/SectionHeading';
-const portfolioCamila = '/images/site_camila.png';
+const portfolioCamila = '/images/site_camila.webp';
 
 const projects = [
   {

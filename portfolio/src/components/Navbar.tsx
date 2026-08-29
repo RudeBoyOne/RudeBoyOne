@@ -26,7 +26,8 @@ export function Navbar() {
   const handleClick = (href: string) => {
     const element = document.querySelector(href);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      element.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     }
   };
 
@@ -61,7 +62,8 @@ export function Navbar() {
                       'flex items-center justify-center p-3 rounded-default',
                       'text-muted hover:text-foreground',
                       'hover:bg-foreground/10',
-                      'transition-colors duration-200'
+                      'transition-colors duration-200',
+                      'focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none'
                     )}
                     aria-label={item.label}
                   />
