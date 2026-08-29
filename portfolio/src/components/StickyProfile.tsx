@@ -32,7 +32,7 @@ export function StickyProfile({
     <div
       className={cn(
         'bg-white rounded-2xl border border-black flex flex-col',
-        'w-full max-w-full max-h-[640px]',
+        'w-[80%] max-w-full max-h-[640px]',
         'justify-between items-center px-[30px] py-[36px] gap-[25px]',
         'md:sticky md:top-0 md:w-[344px]'
       )}
