@@ -32,9 +32,9 @@ export function StickyProfile({
     <div
       className={cn(
         'bg-white rounded-2xl border border-black flex flex-col',
-        'w-[344px] max-w-full max-h-[640px]',
+        'w-full max-w-full max-h-[640px]',
         'justify-between items-center px-[30px] py-[36px] gap-[25px]',
-        'md:sticky md:top-0'
+        'md:sticky md:top-0 md:w-[344px]'
       )}
     >
       <img
@@ -62,7 +62,7 @@ export function StickyProfile({
             aria-label={item.label}
             className="text-black hover:scale-110 transition-transform duration-200 p-2.5 rounded-medium focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
           >
-            <Icon name={item.icon} size="icon" />
+            <Icon name={item.icon} size="icon" className="max-md:text-4xl" />
           </a>
         ))}
       </div>

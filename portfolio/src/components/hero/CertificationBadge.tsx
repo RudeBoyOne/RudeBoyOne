@@ -26,7 +26,7 @@ export function CertificationBadge({
       )}
     >
       {logo && (
-        <div className="w-[49px] h-[49px] flex items-center justify-center shrink-0">
+        <div className="w-[49px] h-[49px] max-md:w-[64px] max-md:h-[64px] flex items-center justify-center shrink-0">
           {logo}
         </div>
       )}

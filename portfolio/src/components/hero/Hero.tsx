@@ -30,16 +30,16 @@ export function Hero() {
           certification="AWS - Cloud Practitioner"
           bgClassName="bg-orange"
           textClassName="text-black"
-          certificationClassName="text-[22px]"
-          logo={<Icon name="amazon" size="logo" className="text-black" />}
+          certificationClassName="text-[22px] max-md:text-[26px]"
+          logo={<Icon name="amazon" size="logo" className="text-black max-md:text-[60px]" />}
         />
         <CertificationBadge
           name="Linux"
           certification="LPI - Linux essentials"
           bgClassName="bg-green"
           textClassName="text-black"
-          certificationClassName="text-[24px]"
-          logo={<Icon name="tux" size="logo" className="text-black" />}
+          certificationClassName="text-[24px] max-md:text-[28px]"
+          logo={<Icon name="tux" size="logo" className="text-black max-md:text-[60px]" />}
         />
       </div>
     </section>
