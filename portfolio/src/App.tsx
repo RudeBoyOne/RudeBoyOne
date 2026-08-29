@@ -11,10 +11,10 @@ const profileData = {
   description: "Sempre buscando um problema para resolver, e geralmente este problema é resolvido formatando meu computador .",
   imageUrl: "/images/profile.jpeg",
   socialLinks: {
-    linkedin: "https://linkedin.com/in/lucasfncode",
-    github: "https://github.com/lucasfncode",
-    email: "mailto:lucas@example.com",
-    whatsapp: "https://wa.me/5511999999999"
+    linkedin: "https://www.linkedin.com/in/lucas-ferreira-nogueira",
+    github: "https://github.com/RudeBoyOne",
+    email: "mailto:dev@lucasfncode.com.br",
+    whatsapp: "https://wa.me/5511959538062"
   }
 };
 
@@ -27,8 +27,8 @@ function App() {
           <StickyProfile {...profileData} />
           <div className="flex flex-col gap-section-gap max-md:gap-section-gap-mobile w-full min-w-0 md:w-content-column">
             <Hero />
-            <Projects />
             <Experience />
+            <Projects />
             <AcademicBackground />
           </div>
         </div>

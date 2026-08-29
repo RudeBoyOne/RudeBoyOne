@@ -29,7 +29,7 @@ export function Experience() {
       <SectionHeading>3 anos de</SectionHeading>
       <SectionHeading variant="subtitle">experiência</SectionHeading>
 
-      <div className="flex flex-col gap-0 md:gap-5">
+      <div className="flex flex-col gap-[29px] md:gap-5">
         {experiences.map((experience) => (
           <ExperienceCard key={experience.company} {...experience} />
         ))}

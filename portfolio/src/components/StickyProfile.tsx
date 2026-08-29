@@ -1,6 +1,5 @@
 import { Icon } from '@/components/Icon';
 import { cn } from '@/lib/utils';
-import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
 
 type SocialLinks = {
   linkedin: string;
@@ -34,7 +33,7 @@ export function StickyProfile({
       className={cn(
         'bg-white rounded-2xl border border-black flex flex-col',
         'w-[344px] max-w-full max-h-[640px]',
-        'justify-between items-center px-[30px] py-[36px] gap-[6.5px]',
+        'justify-between items-center px-[30px] py-[36px] gap-[25px]',
         'md:sticky md:top-0'
       )}
     >
@@ -55,22 +54,16 @@ export function StickyProfile({
 
       <div className="flex items-center justify-around w-full">
         {socialItems.map((item) => (
-          <Tooltip key={item.key}>
-            <TooltipTrigger
-              render={
-                <a
-                  href={socialLinks[item.key]}
-                  target={item.external ? '_blank' : undefined}
-                  rel={item.external ? 'noopener noreferrer' : undefined}
-                  aria-label={item.label}
-                />
-              }
-              className="text-black hover:scale-110 transition-transform duration-200"
-            >
-              <Icon name={item.icon} size="icon" />
-            </TooltipTrigger>
-            <TooltipContent>{item.label}</TooltipContent>
-          </Tooltip>
+          <a
+            key={item.key}
+            href={socialLinks[item.key]}
+            target={item.external ? '_blank' : undefined}
+            rel={item.external ? 'noopener noreferrer' : undefined}
+            aria-label={item.label}
+            className="text-black hover:scale-110 transition-transform duration-200"
+          >
+            <Icon name={item.icon} size="icon" />
+          </a>
         ))}
       </div>
     </div>
