@@ -1,33 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap');
+@import './styles/theme.css';
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
 @theme {
-  --color-background: rgb(var(--background));
-  --color-foreground: rgb(var(--foreground));
-  --color-muted: rgb(var(--muted));
-  --color-muted-foreground: rgb(var(--muted-foreground));
-  --color-card: rgb(var(--card));
-  --color-card-foreground: rgb(var(--card-foreground));
-  --color-card-border: rgb(var(--card-border));
-  --color-primary: rgb(var(--primary));
-  --color-primary-foreground: rgb(var(--primary-foreground));
-  --color-border: rgb(var(--border));
-  --color-accent: rgb(var(--accent));
-  --color-accent-foreground: rgb(var(--accent-foreground));
-  --color-white: rgb(var(--white));
-  --color-black: rgb(var(--black));
-  --color-gray: rgb(var(--gray));
-  --color-soft-gray: rgb(var(--soft-gray));
-  --color-dark-gray: rgb(var(--dark-gray));
-  --color-cream: rgb(var(--cream));
-  --color-orange: rgb(var(--orange));
-  --color-green: rgb(var(--green));
-  --color-card-border-hover: rgb(var(--card-border-hover));
-  --radius-card: 16px;
-  --radius-media: 10px;
+  --radius-default: 16px;
+  --radius-medium: 10px;
   --text-section-title: 59px;
   --text-section-title--line-height: 1;
   --text-section-title--font-weight: 700;
@@ -50,13 +30,64 @@
   --text-paragraph-1--line-height: 1;
   --text-paragraph-2: 18px;
   --text-paragraph-2--line-height: 1;
+  --text-stat-number: 67px;
+  --text-stat-number--line-height: 1;
+  --text-stat-number--font-weight: 700;
+  --text-stat-number-lg: 110px;
+  --text-stat-number-lg--line-height: 1;
+  --text-stat-number-lg--font-weight: 700;
+  --text-stat-label: 14px;
+  --text-stat-label--line-height: 1;
+  --text-stat-label-lg: 24px;
+  --text-stat-label-lg--line-height: 1;
   --width-content-column: 788px;
   --width-card-media: 196px;
   --max-w-logo: 120px;
   --max-h-logo: 120px;
+  --max-w-page-frame: 1232px;
+  --spacing-section-gap: 100px;
+  --spacing-section-gap-mobile: 70px;
   --font-heading: 'Poppins', sans-serif;
   --font-body: 'Source Sans 3', sans-serif;
   --default-font-family: 'Source Sans 3', sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-card-border: var(--card-border);
+  --color-card-border-hover: var(--card-border-hover);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-white: var(--white);
+  --color-black: var(--black);
+  --color-gray: var(--gray);
+  --color-soft-gray: var(--soft-gray);
+  --color-dark-gray: var(--dark-gray);
+  --color-cream: var(--cream);
+  --color-orange: var(--orange);
+  --color-green: var(--green);
+}
+
+@utility card-link-hover {
+  &:hover {
+    border-color: var(--card-border-hover);
+    scale: 1.02;
+  }
+}
+
+@utility card-no-link-hover {
+  &:hover {
+    border-color: var(--card-border-hover);
+    box-shadow: var(--shadow-card-glow);
+  }
 }
 
 @utility max-w-logo {
@@ -67,40 +98,45 @@
   max-height: var(--max-h-logo);
 }
 
-@layer base {
-  :root {
-    --background: 21 19 18;
-    --foreground: 255 255 255;
-    --muted: 182 180 189;
-    --muted-foreground: 153 143 143;
-    --card: 21 19 18;
-    --card-foreground: 255 255 255;
-    --card-border: 42 42 42;
-    --card-border-hover: 58 58 58;
-    --primary: 255 255 255;
-    --primary-foreground: 21 19 18;
-    --border: 42 42 42;
-    --accent: 244 108 56;
-    --accent-foreground: 255 255 255;
-    --white: 255 255 255;
-    --black: 21 19 18;
-    --gray: 153 143 143;
-    --soft-gray: 182 180 189;
-    --dark-gray: 106 107 110;
-    --cream: 250 247 243;
-    --orange: 244 108 56;
-    --green: 197 255 65;
-    --font-heading: 'Poppins', sans-serif;
-    --font-body: 'Source Sans 3', sans-serif;
+@utility max-w-page-frame {
+  max-width: var(--max-w-page-frame);
+}
+
+@utility card-shell {
+  background-color: var(--card);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--card-border);
+  border-radius: var(--radius-default);
+  overflow: hidden;
+}
+
+@utility trailing-icon {
+  display: none;
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: var(--text-paragraph-1);
+  color: var(--card-foreground);
+  transition-property: color;
+  transition-duration: 200ms;
+
+  @media (min-width: 48rem) {
+    display: block;
   }
 
+  .group:hover & {
+    color: var(--orange);
+  }
+}
+
+@layer base {
   * {
-    border-color: rgb(var(--border));
+    border-color: var(--border);
   }
 
   body {
-    background-color: rgb(var(--background));
-    color: rgb(var(--foreground));
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

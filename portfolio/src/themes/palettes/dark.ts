@@ -26,4 +26,6 @@ export const darkPalette: Palette = {
     accent: '#f46c38',
     accentForeground: '#ffffff',
   },
+  shadowCardGlow:
+    '0 0 10px 0 rgb(255 255 255 / 0.05), 0 0 28px 0 rgb(255 255 255 / 0.10)',
 };

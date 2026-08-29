@@ -1,4 +1,6 @@
 import { ExperienceCard } from './ExperienceCard';
+import { Section } from '@/components/Section';
+import { SectionHeading } from '@/components/SectionHeading';
 
 const experiences = [
   {
@@ -23,22 +25,15 @@ const experiences = [
 
 export function Experience() {
   return (
-    <section
-      id="experiencia"
-      className="w-full md:w-content-column flex flex-col gap-2.5 md:gap-5"
-    >
-      <h2 className="font-heading text-section-title md:text-section-title-lg text-white text-center md:text-left">
-        3 anos de
-      </h2>
-      <h2 className="font-heading text-subsection-title md:text-subsection-title-lg text-soft-gray text-center md:text-left">
-        experiência
-      </h2>
+    <Section id="experiencia" className="gap-2.5 md:gap-5">
+      <SectionHeading>3 anos de</SectionHeading>
+      <SectionHeading variant="subtitle">experiência</SectionHeading>
 
       <div className="flex flex-col gap-0 md:gap-5">
         {experiences.map((experience) => (
           <ExperienceCard key={experience.company} {...experience} />
         ))}
       </div>
-    </section>
+    </Section>
   );
 }

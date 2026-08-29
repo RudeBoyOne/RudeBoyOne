@@ -19,6 +19,7 @@ type ContentCardProps = {
   titleClassName?: string;
   descriptionClassName?: string;
   trailingIconClassName?: string;
+  hoverClassName?: string;
 };
 
 export function ContentCard({
@@ -37,6 +38,7 @@ export function ContentCard({
   titleClassName,
   descriptionClassName,
   trailingIconClassName,
+  hoverClassName = 'card-link-hover',
 }: ContentCardProps) {
   const [imageFailed, setImageFailed] = useState(false);
   const showImage = Boolean(image && !imageFailed);
@@ -45,8 +47,9 @@ export function ContentCard({
   const card = (
     <Card
       className={cn(
-        'group w-full flex bg-black border border-card-border rounded-card ring-0 overflow-hidden',
-        'transition-all duration-200 ease-in-out hover:border-card-border-hover hover:scale-[1.02]',
+        'group w-full flex card-shell ring-0',
+        'transition-all duration-200 ease-in-out',
+        hoverClassName,
         className
       )}
     >
@@ -66,7 +69,7 @@ export function ContentCard({
       )}
 
       <div className={cn('flex flex-col', textClassName)}>
-        <h3 className={cn('font-heading text-card-title text-white', titleClassName)}>
+        <h3 className={cn('font-heading text-card-title text-card-foreground', titleClassName)}>
           {title}
         </h3>
         <p className={cn('font-heading whitespace-pre-line', descriptionClassName)}>{description}</p>
@@ -75,10 +78,7 @@ export function ContentCard({
       {trailingIcon && (
         <Icon
           name={trailingIcon}
-          className={cn(
-            'hidden md:block ml-auto shrink-0 text-[24px] text-white transition-colors group-hover:text-orange',
-            trailingIconClassName
-          )}
+          className={cn('trailing-icon', trailingIconClassName)}
         />
       )}
     </Card>

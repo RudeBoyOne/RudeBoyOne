@@ -1,5 +1,4 @@
 import { cn } from '@/lib/utils';
-import { Card } from '@/components/ui/card';
 
 export type CertificationBadgeProps = {
   name: string;
@@ -18,11 +17,11 @@ export function CertificationBadge({
   logo,
 }: CertificationBadgeProps) {
   return (
-    <Card
+    <div
       className={cn(
         'flex flex-row md:flex-col items-center md:items-start justify-center md:justify-start',
-        'gap-[15px] md:gap-[10px] w-full md:w-[300px] h-[152px] md:h-[174px]',
-        'p-5 rounded-media ring-0 border border-black overflow-hidden',
+        'gap-[15px] md:gap-2.5 w-full md:w-[300px] h-[152px] md:h-[174px]',
+        'p-5 rounded-medium border border-black overflow-hidden',
         bgClassName
       )}
     >
@@ -40,6 +39,6 @@ export function CertificationBadge({
       >
         {certification}
       </span>
-    </Card>
+    </div>
   );
 }

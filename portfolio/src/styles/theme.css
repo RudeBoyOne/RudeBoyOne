@@ -1,0 +1,51 @@
+/* GENERATED FILE - do not edit manually. Run `npm run gen:theme`. */
+/* Source of truth: src/themes/palettes/*.ts */
+:root {
+  --white: #ffffff;
+  --black: #151312;
+  --gray: #8a8480;
+  --soft-gray: #5f5a57;
+  --dark-gray: #3b3836;
+  --cream: #faf7f3;
+  --orange: #f46c38;
+  --green: #c5ff41;
+  --background: #faf7f3;
+  --foreground: #151312;
+  --muted: #5f5a57;
+  --muted-foreground: #8a8480;
+  --card: #ffffff;
+  --card-foreground: #151312;
+  --card-border: #e6e2dd;
+  --card-border-hover: #d4d0ca;
+  --primary: #151312;
+  --primary-foreground: #ffffff;
+  --border: #e6e2dd;
+  --accent: #f46c38;
+  --accent-foreground: #ffffff;
+  --shadow-card-glow: 0 0 10px 0 rgb(21 19 18 / 0.04), 0 0 28px 0 rgb(21 19 18 / 0.07);
+}
+
+.dark {
+  --white: #ffffff;
+  --black: #151312;
+  --gray: #998f8f;
+  --soft-gray: #b6b4bd;
+  --dark-gray: #6a6b6e;
+  --cream: #faf7f3;
+  --orange: #f46c38;
+  --green: #c5ff41;
+  --background: #151312;
+  --foreground: #ffffff;
+  --muted: #b6b4bd;
+  --muted-foreground: #998f8f;
+  --card: #151312;
+  --card-foreground: #ffffff;
+  --card-border: #2a2a2a;
+  --card-border-hover: #3a3a3a;
+  --primary: #ffffff;
+  --primary-foreground: #151312;
+  --border: #2a2a2a;
+  --accent: #f46c38;
+  --accent-foreground: #ffffff;
+  --shadow-card-glow: 0 0 10px 0 rgb(255 255 255 / 0.05), 0 0 28px 0 rgb(255 255 255 / 0.10);
+}

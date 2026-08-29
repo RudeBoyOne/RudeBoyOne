@@ -1,11 +1,13 @@
 import { AcademicCard } from './AcademicCard';
+import { Section } from '@/components/Section';
+import { SectionHeading } from '@/components/SectionHeading';
 
 const academics = [
   {
-    course: 'Developer Full Stack - Certified Tech Developer',
-    institution: 'Digital House',
-    period: '2021-2023',
-    logo: '/logos/digitalhouse.png',
+    course: 'Engenharia da Computação',
+    institution: 'Universidade Virtual do Estado de São Paulo – UNIVESP',
+    period: '2025-2030',
+    logo: '/logos/univesp.png',
   },
   {
     course: 'Desenvolvimento de Software multiplataforma',
@@ -14,28 +16,23 @@ const academics = [
     logo: '/logos/fatec.png',
   },
   {
-    course: 'Engenharia da Computação',
-    institution: 'Universidade Virtual do Estado de São Paulo – UNIVESP',
-    period: '2025-2030',
-    logo: '/logos/univesp.png',
+    course: 'Developer Full Stack - Certified Tech Developer',
+    institution: 'Digital House',
+    period: '2021-2023',
+    logo: '/logos/digitalhouse.png',
   },
 ];
 
 export function AcademicBackground() {
   return (
-    <section
-      id="formacao"
-      className="flex flex-col gap-5 w-full md:w-content-column"
-    >
-      <h2 className="font-heading text-section-title md:text-section-title-lg text-white text-center md:text-left">
-        Formação
-      </h2>
+    <Section id="formacao">
+      <SectionHeading>Formação</SectionHeading>
 
       <div className="flex flex-col gap-[29px] md:gap-5">
         {academics.map((academic) => (
           <AcademicCard key={academic.course} {...academic} />
         ))}
       </div>
-    </section>
+    </Section>
   );
 }

@@ -7,7 +7,7 @@ export function Hero() {
     <section id="home" className="flex flex-col gap-2.5 w-full md:w-content-column">
       <div>
         <h1 className="font-heading text-section-title md:text-section-title-lg text-center md:text-left">
-          <span className="text-white">Software </span>
+          <span className="text-foreground">Software </span>
           <span className="text-dark-gray md:text-soft-gray">Engineer</span>
         </h1>
         <p className="font-heading text-paragraph-1 font-normal text-muted md:text-muted-foreground text-center md:text-left mt-[14px] md:mt-[30px]">
@@ -31,7 +31,7 @@ export function Hero() {
           bgClassName="bg-orange"
           textClassName="text-white"
           certificationClassName="text-[22px]"
-          logo={<Icon name="amazon" className="text-[49px] text-white" />}
+          logo={<Icon name="amazon" size="logo" className="text-white" />}
         />
         <CertificationBadge
           name="Linux"
@@ -39,7 +39,7 @@ export function Hero() {
           bgClassName="bg-green"
           textClassName="text-black"
           certificationClassName="text-[24px]"
-          logo={<Icon name="tux" className="text-[49px] text-black" />}
+          logo={<Icon name="tux" size="logo" className="text-black" />}
         />
       </div>
     </section>

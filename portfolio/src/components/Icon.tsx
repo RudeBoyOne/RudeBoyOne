@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 
-type IconSize = 'sm' | 'md' | 'lg' | 'xl';
+type IconSize = 'sm' | 'md' | 'lg' | 'xl' | 'icon' | 'logo';
 
 type IconProps = {
   name: string;
@@ -14,6 +14,8 @@ const sizeClasses: Record<IconSize, string> = {
   md: 'text-base',
   lg: 'text-lg',
   xl: 'text-xl',
+  icon: 'text-2xl',
+  logo: 'text-[49px]',
 };
 
 export function Icon({ name, className = '', size = 'md', ariaLabel }: IconProps) {

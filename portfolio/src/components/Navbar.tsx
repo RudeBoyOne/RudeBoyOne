@@ -1,8 +1,11 @@
-'use client';
-
 import { cn } from '@/lib/utils';
 import { Icon } from '@/components/Icon';
 import { useScrollDirection } from '@/hooks/useScrollDirection';
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+} from '@/components/ui/tooltip';
 
 type NavItem = {
   icon: string;
@@ -14,7 +17,7 @@ const navItems: NavItem[] = [
   { icon: 'house', href: '#home', label: 'Home' },
   { icon: 'folder', href: '#projetos', label: 'Projetos' },
   { icon: 'briefcase', href: '#experiencia', label: 'Experiência' },
-  { icon: 'pencil-square', href: '#artigos', label: 'Artigos' },
+  { icon: 'pencil-square', href: '#formacao', label: 'Formação' },
 ];
 
 export function Navbar() {
@@ -34,7 +37,7 @@ export function Navbar() {
         'top-[30px] left-1/2 -translate-x-1/2',
         'flex items-center justify-center',
         'p-2',
-        'rounded-full',
+        'rounded-default',
         'bg-background/80 backdrop-blur-sm',
         // Scroll behavior
         direction === 'down' && !isAtTop && '-translate-y-full opacity-0',
@@ -45,22 +48,29 @@ export function Navbar() {
       <ul className="flex items-center justify-around gap-0">
         {navItems.map((item) => (
           <li key={item.href}>
-            <a
-              href={item.href}
-              onClick={(e) => {
-                e.preventDefault();
-                handleClick(item.href);
-              }}
-              className={cn(
-                'flex items-center justify-center p-3 rounded-full',
-                'text-muted hover:text-foreground',
-                'hover:bg-foreground/10',
-                'transition-colors duration-200'
-              )}
-              aria-label={item.label}
-            >
-              <Icon name={item.icon} className="text-2xl" />
-            </a>
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <a
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleClick(item.href);
+                    }}
+                    className={cn(
+                      'flex items-center justify-center p-3 rounded-default',
+                      'text-muted hover:text-foreground',
+                      'hover:bg-foreground/10',
+                      'transition-colors duration-200'
+                    )}
+                    aria-label={item.label}
+                  />
+                }
+              >
+                <Icon name={item.icon} size="icon" />
+              </TooltipTrigger>
+              <TooltipContent side="bottom">{item.label}</TooltipContent>
+            </Tooltip>
           </li>
         ))}
       </ul>

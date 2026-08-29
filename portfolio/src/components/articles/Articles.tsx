@@ -1,19 +1,24 @@
 import { ArticleCard } from './ArticleCard';
+import { Section } from '@/components/Section';
+import { SectionHeading } from '@/components/SectionHeading';
 
 const articles = [
   {
+    id: 'artigo-1',
     title: 'Desenvolvimento de Software multiplataforma',
     description: 'Faculdade de Tecnologia – FATEC  2024-2026',
     date: '13 ago 2026',
     readTime: '3 min',
   },
   {
+    id: 'artigo-2',
     title: 'Desenvolvimento de Software multiplataforma',
     description: 'Faculdade de Tecnologia – FATEC  2024-2026',
     date: '13 ago 2026',
     readTime: '6 min',
   },
   {
+    id: 'artigo-3',
     title: 'Desenvolvimento de Software multiplataforma',
     description: 'Faculdade de Tecnologia – FATEC  2024-2026',
     date: '13 ago 2026',
@@ -23,16 +28,14 @@ const articles = [
 
 export function Articles() {
   return (
-    <section id="artigos" className="flex flex-col gap-5 w-full md:w-content-column">
-      <h2 className="font-heading text-section-title md:text-section-title-lg text-white text-center md:text-left">
-        Artigos
-      </h2>
+    <Section id="artigos">
+      <SectionHeading>Artigos</SectionHeading>
 
       <div className="flex flex-col gap-[30px] md:gap-5">
         {articles.map((article) => (
-          <ArticleCard key={article.readTime} {...article} />
+          <ArticleCard key={article.id} {...article} />
         ))}
       </div>
-    </section>
+    </Section>
   );
 }

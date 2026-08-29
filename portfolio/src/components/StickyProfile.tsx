@@ -57,18 +57,17 @@ export function StickyProfile({
         {socialItems.map((item) => (
           <Tooltip key={item.key}>
             <TooltipTrigger
+              render={
+                <a
+                  href={socialLinks[item.key]}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  aria-label={item.label}
+                />
+              }
               className="text-black hover:scale-110 transition-transform duration-200"
-              aria-label={item.label}
-              onClick={() => {
-                const href = socialLinks[item.key];
-                if (item.external) {
-                  window.open(href, '_blank');
-                } else {
-                  window.location.href = href;
-                }
-              }}
             >
-              <Icon name={item.icon} className="text-2xl" />
+              <Icon name={item.icon} size="icon" />
             </TooltipTrigger>
             <TooltipContent>{item.label}</TooltipContent>
           </Tooltip>

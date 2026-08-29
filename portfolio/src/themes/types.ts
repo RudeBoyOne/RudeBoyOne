@@ -24,19 +24,5 @@ export type Palette = {
     accent: string;
     accentForeground: string;
   };
-};
-
-export type FontScheme = {
-  name: string;
-  label: string;
-  heading: string;
-  body: string;
-  import: string;
-};
-
-export type Theme = {
-  name: string;
-  label: string;
-  palette: Palette;
-  font: FontScheme;
+  shadowCardGlow: string;
 };

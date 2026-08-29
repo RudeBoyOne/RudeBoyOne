@@ -1,4 +1,6 @@
 import { ProjectCard } from './ProjectCard';
+import { Section } from '@/components/Section';
+import { SectionHeading } from '@/components/SectionHeading';
 
 const projects = [
   {
@@ -17,10 +19,8 @@ const projects = [
 
 export function Projects() {
   return (
-    <section id="projetos" className="flex flex-col gap-0 md:gap-5 w-full md:w-content-column">
-      <h2 className="font-heading text-section-title md:text-section-title-lg text-white text-center md:text-left max-md:leading-[1.25]">
-        Projetos
-      </h2>
+    <Section id="projetos" className="gap-0 md:gap-5">
+      <SectionHeading className="max-md:leading-[1.25]">Projetos</SectionHeading>
 
       <div className="flex flex-col gap-0 md:gap-5">
         {projects.map((project) => (
@@ -31,6 +31,6 @@ export function Projects() {
           />
         ))}
       </div>
-    </section>
+    </Section>
   );
 }
