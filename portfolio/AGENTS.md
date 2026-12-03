@@ -41,6 +41,54 @@ Resumo das 3 regras invioláveis do Penpot (detalhe nos respectivos `@rules`):
 2. Validar visualmente via `chrome-devtools` contra o Penpot **DEPOIS** de cada componente, e **NUNCA** marcar task concluída sem validar → `@rules/penpot-validacao.md`
 3. Cor = mesmo nome da cor no Penpot (`penpot.library.local.colors`); nunca inventar nomes nem usar hex solto → `@rules/penpot-cores.md`
 
+## ⚠️ Migração Framer → Penpot: precedência de assets
+
+A página `Framer Structure - Penpot Content` combina duas fontes. Regra inviolável:
+
+| Elemento | Origem |
+|----------|--------|
+| Textos, conteúdo, links | Penpot `Page 1` (design à mão) |
+| Ícones e vetores | Penpot `Page 1` |
+| Imagens e logos | Penpot `Page 1` |
+| Estrutura (hierarquia/boards), posição, dimensões, estilos e animações | Base Framer |
+
+- **Nunca** usar ícones, imagens ou textos do template Framer.
+- Do Framer vem apenas **forma, localização, estilos e animações**.
+- Placeholders do template (ex.: `Credit`, `Get it for FREE`, `More Templates`, `Video Tutorial`) devem ser substituídos/removidos, nunca mantidos.
+
+## ⚠️ Paridade entre layouts (Framer → Penpot)
+
+Toda alteração feita em um layout deve ser consultada no Framer e aplicada nos **4 boards** (`Desktop`, `Desktop (Small)`, `Tablet`, `Phone`) do `Sticky Profile`.
+
+| Layout | Board Penpot | Framer node a consultar |
+|--------|--------------|-------------------------|
+| Desktop | 344×640 | `Vng63k_3d` |
+| Desktop (Small) | 344×640 | réplica **idêntica** do Desktop (mesmas posições/dimensões) |
+| Tablet | 750×540 | `sGaxDKV_yRVr3SJOep` (variante `uTs3qqQjj`, 781×540) |
+| Phone | 350×600 | `axpY5OTKsRVr3SJOep` (variante `GmVf2Fk7A`, 344×auto) |
+
+Links: `https://framer.com/projects/Sawad-copy--DuiCLs8009CGlFA0KnIE-czoBx?node=<node>`
+
+- **Nunca** assumir que a geometria do Desktop vale para Tablet/Phone: extrair `padding`, `gap`, tamanhos, posições absolutas dos vetores e distribuição (`start` / `space-between`) do node Framer correspondente.
+- Exceção única: **Desktop (Small)** replica o Desktop 1:1, por causa do nome mais longo do autor.
+- Texto de descrição: `max-width: 300px` + `text-align: center` (valor do Framer em todos os layouts) — nunca esticar de ponta a ponta no board.
+- Phone: altura **auto** (hug content), como no Framer — nunca fixar a altura do card.
+- As regras de camadas (vetores à frente, sem cobrir textos) valem para os 4 layouts.
+
+## ⚠️ Animações — fontes da verdade
+
+Ao implementar qualquer animação/interação no `portfolio/`, usar **exclusivamente** estas duas fontes:
+
+1. **`docs/motion-spec.json`** — valores já extraídos do Framer (reveals, delays, easings, springs, hovers e tooltips).
+2. **Design Framer via MCP** — consultar o node correspondente no projeto `Sawad (copy)` (`DuiCLs8009CGlFA0KnIE`) para confirmar ou complementar o spec (`appearEffect`, variantes de hover, transições).
+
+Regras:
+
+- **Nunca** inventar duração, delay, easing, deslocamento ou estado de hover. Se não estiver no spec, extrair do Framer antes de codar.
+- Em divergência, **prevalece o Framer** e o `docs/motion-spec.json` deve ser atualizado.
+- O **Penpot não é fonte para animações**: o protótipo só suporta `click`, `mouse-enter`, `mouse-leave` e `after-delay` com `dissolve`, `slide` ou `push` — sem scroll reveal, spring ou hover state.
+- Implementar em React/CSS, respeitar `prefers-reduced-motion` e validar no navegador via `chrome-devtools`.
+
 ## Comandos
 ```bash
 npm run gen:theme  # Regenera src/styles/theme.css a partir das paletas (roda em predev/prebuild)
