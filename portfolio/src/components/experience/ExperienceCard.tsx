@@ -1,5 +1,3 @@
-import { ContentCard } from '@/components/ContentCard';
-
 type ExperienceCardProps = {
   company: string;
   role: string;
@@ -16,18 +14,31 @@ export function ExperienceCard({
   logoAlt,
 }: ExperienceCardProps) {
   return (
-    <ContentCard
-      title={company}
-      description={`${role}\n${period}`}
-      image={logo}
-      imageAlt={logoAlt || `${company} logo`}
-      icon="building"
-      hoverClassName="card-no-link-hover"
-      className="flex-col md:flex-row-reverse justify-between items-center md:h-[243px] p-2.5"
-      mediaClassName="w-full md:w-card-media h-[153px] md:h-full"
-      imageClassName="object-contain max-w-logo max-h-logo"
-      textClassName="w-full md:flex-1 justify-center items-start gap-2.5 p-2.5"
-      descriptionClassName="text-card-subtitle text-muted"
-    />
+    <div className="flex w-full flex-col gap-5 rounded-2xl px-2 py-4 md:px-4 md:py-6">
+      <div className="flex w-full items-start gap-3">
+        <div className="flex min-w-0 flex-1 flex-col gap-[14px]">
+          <h3 className="font-heading text-[18px] font-semibold leading-[1.2] text-white md:text-[20px] lg:text-[26px]">
+            {company}
+          </h3>
+          <p className="font-heading text-[16px] font-normal leading-[1.4] text-muted-foreground">
+            {role}
+          </p>
+        </div>
+
+        {logo && (
+          <img
+            src={logo}
+            alt={logoAlt || `${company} logo`}
+            loading="lazy"
+            decoding="async"
+            className="h-10 w-auto shrink-0 object-contain md:h-14"
+          />
+        )}
+      </div>
+
+      <p className="font-heading text-[16px] font-normal leading-[1.1] text-muted-foreground">
+        {period}
+      </p>
+    </div>
   );
 }

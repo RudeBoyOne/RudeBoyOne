@@ -6,7 +6,7 @@ const experiences = [
   {
     company: 'Itaú',
     role: 'Estágio Desenvolvedor Backend',
-    period: 'Março/2026 – atualmente',
+    period: 'Março/2025 – atualmente',
     logo: '/logos/itau.png',
   },
   {
@@ -25,11 +25,16 @@ const experiences = [
 
 export function Experience() {
   return (
-    <Section id="experiencia" className="gap-2.5 md:gap-5">
-      <SectionHeading>3 anos de</SectionHeading>
-      <SectionHeading variant="subtitle">experiência</SectionHeading>
+    <Section
+      id="experiencia"
+      className="pt-[80px] md:pt-[90px] lg:pt-[120px]"
+    >
+      <div className="flex w-full flex-col">
+        <SectionHeading>3 ANOS DE</SectionHeading>
+        <SectionHeading muted>EXPERIÊNCIA</SectionHeading>
+      </div>
 
-      <div className="flex flex-col gap-[29px] md:gap-5">
+      <div className="flex w-full flex-col">
         {experiences.map((experience) => (
           <ExperienceCard key={experience.company} {...experience} />
         ))}

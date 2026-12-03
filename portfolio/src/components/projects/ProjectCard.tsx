@@ -1,5 +1,3 @@
-import { ContentCard } from '@/components/ContentCard';
-
 type ProjectCardProps = {
   title: string;
   subtitle: string;
@@ -9,18 +7,52 @@ type ProjectCardProps = {
 
 export function ProjectCard({ title, subtitle, image, link }: ProjectCardProps) {
   return (
-    <ContentCard
-      title={title}
-      description={subtitle}
-      image={image}
-      icon="folder"
-      trailingIcon="box-arrow-up-right"
+    <a
       href={link}
-      className="flex-col md:flex-row md:items-center md:h-[217px] gap-2.5 md:gap-5 p-5 cursor-pointer"
-      mediaClassName="w-full md:w-[181px] h-[241.5px] md:h-[136px] rounded-medium bg-black border border-card-border overflow-hidden"
-      textClassName="items-center md:items-start gap-2.5"
-      titleClassName="font-body text-center md:text-left"
-      descriptionClassName="font-body text-[16px] font-semibold leading-none text-muted-foreground text-center md:text-left"
-    />
+      target="_blank"
+      rel="noopener noreferrer"
+      className="relative flex w-full items-center gap-3 rounded-2xl bg-white/[0.03] p-[20px_8px] md:gap-5 md:p-[20px_16px] focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+    >
+      {image ? (
+        <img
+          src={image}
+          alt={title}
+          loading="lazy"
+          decoding="async"
+          className="h-[93px] w-[90px] shrink-0 rounded-lg object-cover md:h-[134.73px] md:w-[130px]"
+        />
+      ) : (
+        <div className="flex h-[93px] w-[90px] shrink-0 items-center justify-center rounded-lg bg-black md:h-[134.73px] md:w-[130px]">
+          <i
+            className="bi bi-folder text-[28px] text-white md:text-[40px]"
+            aria-hidden="true"
+          />
+        </div>
+      )}
+
+      <div className="flex min-w-0 flex-1 flex-col gap-1 md:max-w-[420px]">
+        <h3 className="font-heading text-[18px] font-semibold leading-[1.2] text-white md:text-[20px] lg:text-[26px]">
+          {title}
+        </h3>
+        <p className="font-heading text-[16px] font-normal leading-[1.4] text-muted-foreground">
+          {subtitle}
+        </p>
+      </div>
+
+      <svg
+        viewBox="0 0 20 20"
+        className="absolute right-4 top-[36px] hidden h-5 w-5 shrink-0 md:block"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M6.464 13.536 13.536 6.464M6.464 6.464h7.072v7.072"
+          stroke="#f46c38"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </a>
   );
 }

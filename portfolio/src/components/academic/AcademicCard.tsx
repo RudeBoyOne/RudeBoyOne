@@ -1,5 +1,3 @@
-import { ContentCard } from '@/components/ContentCard';
-
 type AcademicCardProps = {
   course: string;
   institution: string;
@@ -16,18 +14,25 @@ export function AcademicCard({
   logoAlt,
 }: AcademicCardProps) {
   return (
-    <ContentCard
-      title={course}
-      description={`${institution}  ${period}`}
-      image={logo}
-      imageAlt={logoAlt || `${institution} logo`}
-      icon="mortarboard"
-      hoverClassName="card-no-link-hover"
-      className="flex-col md:flex-row gap-4 md:gap-0 md:justify-between items-center md:h-[250px] p-2.5"
-      mediaClassName="w-full md:w-card-media md:h-full"
-      imageClassName="object-contain max-w-[160px] max-h-[160px] md:max-w-[170px] md:max-h-[170px]"
-      textClassName="w-full md:w-[559px] md:shrink-0 justify-center items-start p-2.5"
-      descriptionClassName="text-paragraph-1 font-normal text-muted"
-    />
+    <div className="flex w-full items-center gap-3 rounded-2xl bg-white/[0.03] p-[20px_8px] md:gap-5 md:p-[20px_16px]">
+      <div className="flex h-[93px] w-[90px] shrink-0 items-center justify-center rounded-lg md:h-[134.73px] md:w-[130px]">
+        <img
+          src={logo}
+          alt={logoAlt || `${institution} logo`}
+          loading="lazy"
+          decoding="async"
+          className="h-auto w-[82px] object-contain md:w-[120px]"
+        />
+      </div>
+
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <h3 className="font-heading text-[18px] font-semibold leading-[1.2] text-white md:text-[20px] lg:text-[26px]">
+          {course}
+        </h3>
+        <p className="font-heading text-[16px] font-normal leading-[1.4] text-muted-foreground">
+          {institution}  {period}
+        </p>
+      </div>
+    </div>
   );
 }

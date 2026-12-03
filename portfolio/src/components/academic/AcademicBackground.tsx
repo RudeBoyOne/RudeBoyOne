@@ -25,10 +25,10 @@ const academics = [
 
 export function AcademicBackground() {
   return (
-    <Section id="formacao">
+    <Section id="formacao" className="pt-[80px] md:pt-[90px] lg:pt-[120px]">
       <SectionHeading>Formação</SectionHeading>
 
-      <div className="flex flex-col gap-[29px] md:gap-5">
+      <div className="flex w-full flex-col gap-5">
         {academics.map((academic) => (
           <AcademicCard key={academic.course} {...academic} />
         ))}

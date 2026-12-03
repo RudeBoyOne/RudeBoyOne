@@ -5,15 +5,13 @@ type StatCardProps = {
 
 export function StatCard({ value, label }: StatCardProps) {
   return (
-    <div className="flex flex-1 md:flex-none md:w-[172px] h-[174px] flex-col justify-center md:justify-start items-center md:items-start">
-      <div className="flex flex-col items-center md:items-start justify-center md:justify-start">
-        <span className="font-body text-stat-number md:text-stat-number-lg text-foreground text-center">
-          {value}
-        </span>
-        <span className="font-body text-stat-label md:text-stat-label-lg text-muted text-center md:text-left">
-          {label}
-        </span>
-      </div>
+    <div className="flex w-full shrink-0 flex-col items-center md:w-[140px] lg:items-start">
+      <span className="text-center font-heading text-[50px] font-semibold leading-[1.2] text-foreground md:text-[60px] lg:text-[70px]">
+        {value}
+      </span>
+      <span className="text-center font-heading text-[14px] font-normal leading-[1.2] text-muted-foreground md:text-[16px] lg:text-left">
+        {label}
+      </span>
     </div>
   );
 }

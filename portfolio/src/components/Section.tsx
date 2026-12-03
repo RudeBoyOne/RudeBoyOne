@@ -9,10 +9,7 @@ type SectionProps = {
 
 export function Section({ id, className, children }: SectionProps) {
   return (
-    <section
-      id={id}
-      className={cn('w-full md:w-content-column flex flex-col gap-5', className)}
-    >
+    <section id={id} className={cn('flex w-full flex-col gap-5', className)}>
       {children}
     </section>
   );

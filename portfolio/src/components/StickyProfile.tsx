@@ -1,5 +1,4 @@
 import { Icon } from '@/components/Icon';
-import { cn } from '@/lib/utils';
 
 type SocialLinks = {
   linkedin: string;
@@ -29,43 +28,58 @@ export function StickyProfile({
   socialLinks,
 }: StickyProfileProps) {
   return (
-    <div
-      className={cn(
-        'bg-white rounded-2xl border border-black flex flex-col',
-        'w-[80%] max-w-full max-h-[640px]',
-        'justify-between items-center px-[30px] py-[36px] gap-[25px]',
-        'md:sticky md:top-0 md:w-[344px]'
-      )}
-    >
+    <div className="relative flex h-[505px] w-full flex-col items-center gap-6 overflow-hidden rounded-2xl bg-white px-5 py-[30px] md:h-[540px] lg:h-[640px] lg:w-[344px]">
       <img
         src={imageUrl}
         alt={`Foto de perfil de ${name}`}
-        className="w-[284px] h-[284px] rounded-2xl object-cover"
+        className="h-[210px] w-[200px] shrink-0 rounded-2xl object-cover md:h-[284px] md:w-[240px]"
       />
 
-      <div className="flex flex-col items-center gap-[6.5px] w-full">
-        <h2 className="text-[36px] font-semibold text-black leading-[1.2] text-center">
+      <div className="flex w-full max-w-[310px] flex-col items-center gap-4 md:h-[172px] md:max-w-[710px] md:justify-between md:gap-0 lg:h-[272px] lg:max-w-[304px]">
+        <h2 className="w-full text-center font-body text-[36px] font-semibold leading-[1.1] text-black">
           {name}
         </h2>
-        <p className="text-[18px] font-semibold text-black leading-[1.2] text-center">
-          {description}
-        </p>
+
+        <div className="flex w-full flex-col items-center gap-4 md:gap-5 lg:gap-2">
+          <p className="w-[300px] max-w-full text-center font-body text-[16px] font-semibold leading-[1.3] text-black lg:w-full">
+            {description}
+          </p>
+
+          <div className="flex items-center justify-center gap-4">
+            {socialItems.map((item) => (
+              <a
+                key={item.key}
+                href={socialLinks[item.key]}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+                aria-label={item.label}
+                className="flex h-9 w-9 items-center justify-center rounded-[6px] text-black focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+              >
+                <Icon name={item.icon} className="text-[24px]" />
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
 
-      <div className="flex items-center justify-around w-full">
-        {socialItems.map((item) => (
-          <a
-            key={item.key}
-            href={socialLinks[item.key]}
-            target={item.external ? '_blank' : undefined}
-            rel={item.external ? 'noopener noreferrer' : undefined}
-            aria-label={item.label}
-            className="text-black hover:scale-110 transition-transform duration-200 p-2.5 rounded-medium focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
-          >
-            <Icon name={item.icon} size="icon" className="max-md:text-4xl" />
-          </a>
-        ))}
-      </div>
+      <img
+        src="/assets/sticky/arch-top.svg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 -top-[37px] h-[100px] w-[194px] select-none md:left-[155.5px] md:-top-[34px] lg:left-0 lg:-top-[18px]"
+      />
+      <img
+        src="/assets/sticky/arch-bottom-phone.svg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[-165px] top-[157px] h-[151px] w-[252px] select-none md:hidden"
+      />
+      <img
+        src="/assets/sticky/arch-bottom.svg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-[135px] top-[348px] hidden h-[166px] w-[270px] select-none md:block lg:top-[372px]"
+      />
     </div>
   );
 }

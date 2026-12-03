@@ -44,7 +44,8 @@
   --width-card-media: 196px;
   --max-w-logo: 120px;
   --max-h-logo: 120px;
-  --max-w-page-frame: 1232px;
+  --max-w-page-frame: 1140px;
+  --breakpoint-xl: 1440px;
   --spacing-section-gap: 100px;
   --spacing-section-gap-mobile: 70px;
   --font-heading: 'Poppins', sans-serif;
