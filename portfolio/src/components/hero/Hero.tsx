@@ -1,11 +1,20 @@
 import { StatCard } from './StatCard';
 import { HeroCard } from './HeroCard';
+import { useReveal } from '@/hooks/useReveal';
+import { cn } from '@/lib/utils';
 
 export function Hero() {
+  const reveal = useReveal<HTMLElement>({ trigger: 'mount', delay: 200 });
+
   return (
     <section
       id="home"
-      className="flex w-full flex-col items-center gap-[70px] md:gap-[60px]"
+      ref={reveal.ref}
+      style={reveal.style}
+      className={cn(
+        'flex w-full flex-col items-center gap-[70px] md:gap-[60px]',
+        reveal.className
+      )}
     >
       <div className="flex w-full flex-col items-center gap-[10px] lg:items-start">
         <h1 className="w-full text-center font-heading text-[52px] font-bold leading-none md:text-[86px] lg:text-left lg:text-[94px] xl:text-[110px]!">

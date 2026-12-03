@@ -5,6 +5,8 @@ import { Experience } from '@/components/experience/Experience';
 import { AcademicBackground } from '@/components/academic/AcademicBackground';
 import { StickyProfile } from '@/components/StickyProfile';
 import { Footer } from '@/components/Footer';
+import { useReveal } from '@/hooks/useReveal';
+import { cn } from '@/lib/utils';
 
 const profileData = {
   name: "Lucas Ferreira Nogueira",
@@ -19,12 +21,21 @@ const profileData = {
 };
 
 function App() {
+  const profileReveal = useReveal<HTMLDivElement>({ trigger: 'mount' });
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
       <main className="w-full px-5 pt-[100px] md:px-[30px] md:pt-[120px] lg:mx-auto lg:max-w-[1080px] lg:px-10 lg:pt-[160px] xl:max-w-page-frame! xl:px-0!">
         <div className="flex w-full flex-col gap-10 lg:flex-row lg:items-start lg:gap-[50px] xl:gap-[100px]!">
-          <div className="w-full lg:sticky lg:top-[30px] lg:w-[344px] lg:shrink-0">
+          <div
+            ref={profileReveal.ref}
+            style={profileReveal.style}
+            className={cn(
+              'w-full lg:sticky lg:top-[30px] lg:w-[344px] lg:shrink-0',
+              profileReveal.className
+            )}
+          >
             <StickyProfile {...profileData} />
           </div>
           <div className="flex w-full min-w-0 flex-col lg:flex-1">

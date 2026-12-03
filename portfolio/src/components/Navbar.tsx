@@ -1,9 +1,11 @@
+import { useEffect, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import {
   Tooltip,
   TooltipTrigger,
   TooltipContent,
 } from '@/components/ui/tooltip';
+import { cn } from '@/lib/utils';
 
 type NavItem = {
   icon: string;
@@ -19,8 +21,41 @@ const navItems: NavItem[] = [
 ];
 
 export function Navbar() {
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let frame = 0;
+
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const y = window.scrollY;
+        const delta = y - lastY;
+
+        if (y <= 80) setHidden(false);
+        else if (delta > 4) setHidden(true);
+        else if (delta < -4) setHidden(false);
+
+        lastY = y;
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
-    <nav className="fixed left-1/2 top-[30px] z-50 flex h-12 w-[214px] -translate-x-1/2 items-center justify-center rounded-2xl bg-white/[0.03] px-5">
+    <nav
+      className={cn(
+        'fixed left-1/2 top-[30px] z-50 flex h-12 w-[214px] -translate-x-1/2 items-center justify-center rounded-2xl bg-white/[0.03] px-5 transition-[translate,opacity] duration-300 ease-standard',
+        hidden && 'pointer-events-none -translate-y-full opacity-0'
+      )}
+    >
       <ul className="flex items-center gap-[18px]">
         {navItems.map((item) => (
           <li key={item.href} className="shrink-0">
@@ -36,7 +71,9 @@ export function Navbar() {
               >
                 <Icon name={item.icon} className="text-[20px]" />
               </TooltipTrigger>
-              <TooltipContent side="bottom">{item.label}</TooltipContent>
+              <TooltipContent side="bottom" sideOffset={10}>
+                {item.label}
+              </TooltipContent>
             </Tooltip>
           </li>
         ))}

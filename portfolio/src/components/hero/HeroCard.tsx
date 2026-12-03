@@ -89,7 +89,7 @@ export function HeroCard({ variant, label }: HeroCardProps) {
 
         <span
           className={cn(
-            'flex h-8 w-8 items-center justify-center rounded-[6px] border',
+            'flex h-8 w-8 items-center justify-center rounded-[6px] border transition-colors duration-[600ms] ease-spring-snappy hover:text-orange',
             styles.border
           )}
         >

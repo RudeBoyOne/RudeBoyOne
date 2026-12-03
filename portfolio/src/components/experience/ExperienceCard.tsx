@@ -14,7 +14,7 @@ export function ExperienceCard({
   logoAlt,
 }: ExperienceCardProps) {
   return (
-    <div className="flex w-full flex-col gap-5 rounded-2xl px-2 py-4 md:px-4 md:py-6">
+    <div className="flex w-full flex-col gap-5 rounded-2xl px-2 py-4 transition-colors duration-[600ms] ease-spring-snappy hover:bg-white/[0.03] md:px-4 md:py-6">
       <div className="flex w-full items-start gap-3">
         <div className="flex min-w-0 flex-1 flex-col gap-[14px]">
           <h3 className="font-heading text-[18px] font-semibold leading-[1.2] text-white md:text-[20px] lg:text-[26px]">

@@ -51,6 +51,35 @@
   --font-heading: 'Poppins', sans-serif;
   --font-body: 'Source Sans 3', sans-serif;
   --default-font-family: 'Source Sans 3', sans-serif;
+  --ease-reveal: cubic-bezier(0.44, 0, 0.56, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring-snappy: linear(
+    0,
+    0.0981,
+    0.2624,
+    0.4154,
+    0.5418,
+    0.6424,
+    0.7212,
+    0.7828,
+    0.8308,
+    0.8683,
+    0.8974,
+    0.9201,
+    0.9378,
+    0.9515,
+    0.9623,
+    0.9706,
+    0.9771,
+    0.9822,
+    0.9861,
+    0.9892,
+    0.9916,
+    0.9934,
+    0.9949,
+    0.996,
+    0.9969
+  );
 }
 
 @theme inline {

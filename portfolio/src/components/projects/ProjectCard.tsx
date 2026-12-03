@@ -11,7 +11,7 @@ export function ProjectCard({ title, subtitle, image, link }: ProjectCardProps) 
       href={link}
       target="_blank"
       rel="noopener noreferrer"
-      className="relative flex w-full items-center gap-3 rounded-2xl bg-white/[0.03] p-[20px_8px] md:gap-5 md:p-[20px_16px] focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+      className="group relative flex w-full items-center gap-3 rounded-2xl bg-white/[0.03] p-[20px_8px] md:gap-5 md:p-[20px_16px] focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
     >
       {image ? (
         <img
@@ -41,7 +41,7 @@ export function ProjectCard({ title, subtitle, image, link }: ProjectCardProps) 
 
       <svg
         viewBox="0 0 20 20"
-        className="absolute right-4 top-[36px] hidden h-5 w-5 shrink-0 md:block"
+        className="absolute right-4 top-[36px] hidden h-5 w-5 shrink-0 transition-[right,top] duration-[600ms] ease-spring-snappy group-hover:right-1.5 group-hover:top-6 md:block"
         fill="none"
         aria-hidden="true"
       >
