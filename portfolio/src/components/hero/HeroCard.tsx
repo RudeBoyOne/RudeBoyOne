@@ -23,7 +23,7 @@ const cardStyles: Record<
   aws: {
     card: 'min-h-[183px] w-full md:h-[240px] lg:h-[260px] xl:h-[240px]!',
     label: 'text-white',
-    border: 'border-white text-white',
+    border: 'border-white text-white hover:bg-white hover:text-orange',
     icon: '/assets/hero/amazon.svg',
     decor1: '/assets/hero/decor-aws-1.svg',
     decor2: '/assets/hero/decor-aws-2.svg',
@@ -35,7 +35,7 @@ const cardStyles: Record<
   stack: {
     card: 'min-h-[183px] w-full md:h-[240px] lg:h-[260px] xl:h-[240px]!',
     label: 'text-black',
-    border: 'border-black text-black',
+    border: 'border-black text-black hover:bg-black hover:text-green',
     icon: '/assets/hero/tux.svg',
     decor1: '/assets/hero/decor-stack-1.svg',
     decor2: '/assets/hero/decor-stack-2.svg',
@@ -89,7 +89,7 @@ export function HeroCard({ variant, label }: HeroCardProps) {
 
         <span
           className={cn(
-            'flex h-8 w-8 items-center justify-center rounded-[6px] border transition-colors duration-[600ms] ease-spring-snappy hover:text-orange',
+            'flex h-8 w-8 items-center justify-center rounded-[6px] border transition-colors duration-[600ms] ease-spring-snappy',
             styles.border
           )}
         >
