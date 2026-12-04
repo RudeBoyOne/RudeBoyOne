@@ -14,7 +14,7 @@ export function AcademicCard({
   logoAlt,
 }: AcademicCardProps) {
   return (
-    <div className="flex w-full items-center gap-3 rounded-2xl bg-white/[0.03] p-[20px_8px] md:gap-5 md:p-[20px_16px]">
+    <div className="flex w-full items-center gap-3 rounded-2xl bg-transparent p-[20px_8px] transition-colors duration-[600ms] ease-spring-snappy hover:bg-white/[0.03] md:gap-5 md:p-[20px_16px]">
       <div className="flex h-[93px] w-[90px] shrink-0 items-center justify-center rounded-lg md:h-[134.73px] md:w-[130px]">
         <img
           src={logo}
