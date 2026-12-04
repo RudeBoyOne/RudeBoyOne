@@ -11,7 +11,7 @@ export function ProjectCard({ title, subtitle, image, link }: ProjectCardProps) 
       href={link}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative flex w-full items-center gap-3 rounded-2xl bg-white/[0.03] p-[20px_8px] md:gap-5 md:p-[20px_16px] focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+      className="group relative flex w-full items-center gap-3 rounded-2xl bg-transparent p-[20px_8px] transition-colors duration-[600ms] ease-spring-snappy hover:bg-white/[0.03] md:gap-5 md:p-[20px_16px] focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
     >
       {image ? (
         <img
@@ -40,18 +40,11 @@ export function ProjectCard({ title, subtitle, image, link }: ProjectCardProps) 
       </div>
 
       <svg
-        viewBox="0 0 20 20"
-        className="absolute right-4 top-[36px] hidden h-5 w-5 shrink-0 transition-[right,top] duration-[600ms] ease-spring-snappy group-hover:right-1.5 group-hover:top-6 md:block"
-        fill="none"
+        viewBox="0 0 24 24"
+        className="absolute right-4 top-[36px] hidden h-5 w-5 shrink-0 -rotate-45 fill-current text-orange transition-[right,top] duration-[600ms] ease-spring-snappy group-hover:right-1.5 group-hover:top-6 md:block"
         aria-hidden="true"
       >
-        <path
-          d="M6.464 13.536 13.536 6.464M6.464 6.464h7.072v7.072"
-          stroke="#f46c38"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        <path d="M15 5l-1.41 1.41L18.17 11H2v2h16.17l-4.59 4.59L15 19l7-7-7-7z" />
       </svg>
     </a>
   );
