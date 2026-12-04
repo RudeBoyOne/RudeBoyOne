@@ -24,24 +24,17 @@ export function Navbar() {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    let lastY = window.scrollY;
     let frame = 0;
 
     const onScroll = () => {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        const y = window.scrollY;
-        const delta = y - lastY;
-
-        if (y <= 80) setHidden(false);
-        else if (delta > 4) setHidden(true);
-        else if (delta < -4) setHidden(false);
-
-        lastY = y;
+        setHidden(window.scrollY > 0);
       });
     };
 
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
