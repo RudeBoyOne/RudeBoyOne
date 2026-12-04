@@ -26,12 +26,14 @@ const academics = [
 export function AcademicBackground() {
   return (
     <Section className="pt-[80px] md:pt-[90px] lg:pt-[120px]">
-      <SectionHeading id="formacao">Formação</SectionHeading>
+      <div className="flex min-h-[calc(100dvh-var(--footer-height))] w-full flex-col gap-5 lg:min-h-[calc(100dvh-40px-var(--footer-height))]">
+        <SectionHeading id="formacao">Formação</SectionHeading>
 
-      <div className="flex w-full flex-col gap-5">
-        {academics.map((academic) => (
-          <AcademicCard key={academic.course} {...academic} />
-        ))}
+        <div className="flex w-full flex-col gap-5">
+          {academics.map((academic) => (
+            <AcademicCard key={academic.course} {...academic} />
+          ))}
+        </div>
       </div>
     </Section>
   );
