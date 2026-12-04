@@ -8,7 +8,6 @@ export function Hero() {
 
   return (
     <section
-      id="home"
       ref={reveal.ref}
       style={reveal.style}
       className={cn(
@@ -17,7 +16,10 @@ export function Hero() {
       )}
     >
       <div className="flex w-full flex-col items-center gap-[10px] lg:items-start">
-        <h1 className="w-full text-center font-heading text-[52px] font-bold leading-none md:text-[86px] lg:text-left lg:text-[94px] xl:text-[110px]!">
+        <h1
+          id="home"
+          className="w-full scroll-mt-0 text-center font-heading text-[52px] font-bold leading-none md:text-[86px] lg:scroll-mt-[40px] lg:text-left lg:text-[94px] xl:text-[110px]!"
+        >
           <span className="text-foreground">Software </span>
           <span className="text-soft-gray/20">Enginner</span>
         </h1>

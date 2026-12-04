@@ -26,11 +26,10 @@ const experiences = [
 export function Experience() {
   return (
     <Section
-      id="experiencia"
       className="pt-[80px] md:pt-[90px] lg:pt-[120px]"
     >
       <div className="flex w-full flex-col">
-        <SectionHeading>3 ANOS DE</SectionHeading>
+        <SectionHeading id="experiencia">3 ANOS DE</SectionHeading>
         <SectionHeading muted>EXPERIÊNCIA</SectionHeading>
       </div>
 

@@ -25,8 +25,8 @@ const academics = [
 
 export function AcademicBackground() {
   return (
-    <Section id="formacao" className="pt-[80px] md:pt-[90px] lg:pt-[120px]">
-      <SectionHeading>Formação</SectionHeading>
+    <Section className="pt-[80px] md:pt-[90px] lg:pt-[120px]">
+      <SectionHeading id="formacao">Formação</SectionHeading>
 
       <div className="flex w-full flex-col gap-5">
         {academics.map((academic) => (

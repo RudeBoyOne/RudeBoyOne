@@ -18,8 +18,8 @@ const projects = [
 
 export function Projects() {
   return (
-    <Section id="projetos" className="pt-[80px] md:pt-[90px] lg:pt-[120px]">
-      <SectionHeading>Projetos</SectionHeading>
+    <Section className="pt-[80px] md:pt-[90px] lg:pt-[120px]">
+      <SectionHeading id="projetos">Projetos</SectionHeading>
 
       <div className="flex w-full flex-col gap-5">
         {projects.map((project) => (
