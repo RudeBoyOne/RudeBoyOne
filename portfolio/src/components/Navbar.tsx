@@ -1,11 +1,9 @@
-import { useEffect, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import {
   Tooltip,
   TooltipTrigger,
   TooltipContent,
 } from '@/components/ui/tooltip';
-import { cn } from '@/lib/utils';
 
 type NavItem = {
   icon: string;
@@ -21,34 +19,8 @@ const navItems: NavItem[] = [
 ];
 
 export function Navbar() {
-  const [hidden, setHidden] = useState(false);
-
-  useEffect(() => {
-    let frame = 0;
-
-    const onScroll = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        setHidden(window.scrollY > 0);
-      });
-    };
-
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
-
   return (
-    <nav
-      className={cn(
-        'fixed left-1/2 top-[30px] z-50 flex h-12 w-[214px] -translate-x-1/2 items-center justify-center rounded-2xl bg-white/[0.03] px-5 transition-[translate,opacity] duration-[150ms] ease-standard',
-        hidden && 'pointer-events-none -translate-y-full opacity-0'
-      )}
-    >
+    <nav className="absolute left-1/2 top-[30px] z-50 flex h-12 w-[214px] -translate-x-1/2 items-center justify-center rounded-2xl bg-white/[0.03] px-5">
       <ul className="flex items-center gap-[18px]">
         {navItems.map((item) => (
           <li key={item.href} className="shrink-0">
