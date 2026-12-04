@@ -53,7 +53,7 @@ export function StickyProfile({
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
                 aria-label={item.label}
-                className="flex h-9 w-9 items-center justify-center rounded-[6px] text-black transition-colors duration-[600ms] ease-spring-snappy hover:bg-black/[0.08] focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+                className="flex h-9 w-9 items-center justify-center rounded-[6px] text-orange transition-colors duration-[600ms] ease-spring-snappy hover:bg-black/[0.08] focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
               >
                 <Icon name={item.icon} className="text-[24px]" />
               </a>
