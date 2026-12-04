@@ -32,7 +32,7 @@ function App() {
             ref={profileReveal.ref}
             style={profileReveal.style}
             className={cn(
-              'w-full lg:sticky lg:top-[30px] lg:w-[344px] lg:shrink-0',
+              'w-full lg:sticky lg:top-[40px] lg:w-[344px] lg:shrink-0',
               profileReveal.className
             )}
           >
