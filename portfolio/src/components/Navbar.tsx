@@ -45,7 +45,7 @@ export function Navbar() {
   return (
     <nav
       className={cn(
-        'fixed left-1/2 top-[30px] z-50 flex h-12 w-[214px] -translate-x-1/2 items-center justify-center rounded-2xl bg-white/[0.03] px-5 transition-[translate,opacity] duration-300 ease-standard',
+        'fixed left-1/2 top-[30px] z-50 flex h-12 w-[214px] -translate-x-1/2 items-center justify-center rounded-2xl bg-white/[0.03] px-5 transition-[translate,opacity] duration-[150ms] ease-standard',
         hidden && 'pointer-events-none -translate-y-full opacity-0'
       )}
     >
